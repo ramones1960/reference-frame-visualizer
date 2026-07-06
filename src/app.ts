@@ -12,6 +12,36 @@ import type { Satellite, FrameType } from './types';
 /** 登録済み衛星の配列 */
 let satellites: Satellite[] = [];
 
+/**
+ * 座標系ごとの1行解説（パネルヘッダに表示する教材テキスト）
+ * 「どんな系か」と「なぜそう見えるか」を対で示す
+ */
+const FRAME_INFO: Record<FrameType, string> = {
+  eci:
+    '原点＝地心、X＝<b>春分点方向 ♈</b>、Z＝天の北極。恒星に対して回転しない<b>慣性系</b>' +
+    'なので、軌道面は空間に固定されて見える。X軸の意味は「天球と春分点」ページで。',
+  ecef:
+    '地球と一緒に回転する<b>地球固定系</b>。X＝グリニッジ子午線方向。ECI を GMST だけ' +
+    'Z軸回転した系で、同じ軌道でも自転が混ざって<b>らせん状</b>に見える。',
+  rtn:
+    '基準衛星（REF）を原点に置く回転系。R＝動径・T＝進行方向・N＝軌道面法線。' +
+    '衛星同士の<b>相対運動</b>を見るための系で、ランデブや編隊飛行の解析に使う。',
+  groundtrack:
+    '衛星直下点の軌跡。慣性空間では同じ軌道面を回り続けていても、その下で地球が自転する' +
+    'ため、軌跡は<b>1周ごとに西へずれる</b>（ずれ幅 ＝ 軌道周期 × 自転角速度）。',
+  lci:
+    '月中心の<b>慣性系</b>。月の公転・自転によらず恒星に対して固定される。',
+  lcf:
+    '月と一緒に回転する<b>月固定系</b>。月は地球と同期回転しているため約27.3日で1回転。',
+};
+
+/** 指定パネルの座標系解説テキストを更新する */
+function _updateFrameInfo(idx: number): void {
+  const sel = document.getElementById(`frame-${idx}`) as HTMLSelectElement | null;
+  const info = document.getElementById(`frame-info-${idx}`);
+  if (sel && info) info.innerHTML = FRAME_INFO[sel.value as FrameType] ?? '';
+}
+
 /** アニメーション進捗率 [0, 1]（基準衛星の1周期に対する割合）*/
 let animFrac   = 0;
 
@@ -48,6 +78,8 @@ window.addEventListener('DOMContentLoaded', () => {
   // 起動直後にISSを自動登録して表示する
   _addSatFromTLE();
 
+  _updateFrameInfo(0);
+  _updateFrameInfo(1);
   setViewMode(1);
   _renderAll();
 });
@@ -293,6 +325,7 @@ export function setViewMode(n: number): void {
  * @param idx - パネルインデックス（0 or 1）
  */
 export function onFrameChange(idx: number): void {
+  _updateFrameInfo(idx);
   _renderPanel(idx);
   // 地上トラック表示時は Leaflet サイズを再計算させる
   setTimeout(() => invalidateLeaflet(idx), 100);

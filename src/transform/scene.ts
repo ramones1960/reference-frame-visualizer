@@ -35,11 +35,12 @@ function makeLabel(text: string, color: string, scale = 0.16): THREE.Sprite {
   const canvas = document.createElement('canvas');
   canvas.width = 256; canvas.height = 128;
   const ctx = canvas.getContext('2d')!;
-  ctx.font = 'bold 72px "Segoe UI", sans-serif';
+  ctx.font = '600 72px "Hiragino Sans", "Noto Sans JP", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = color;
-  ctx.fillText(text, 128, 64);
+  // ♈ などの記号がカラー絵文字で描かれないようテキスト表示を強制する
+  ctx.fillText(text.replace(/♈/g, '♈︎'), 128, 64);
   const tex = new THREE.CanvasTexture(canvas);
   const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true });
   const sprite = new THREE.Sprite(mat);
@@ -235,7 +236,7 @@ export class TransformScene {
     container.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x05050f);
+    this.scene.background = new THREE.Color(0x0d0f13);
 
     this.camera = new THREE.PerspectiveCamera(45, 1, 0.01, 100);
     this.camera.up.set(0, 0, 1);  // 宇宙工学の慣習どおり Z-up

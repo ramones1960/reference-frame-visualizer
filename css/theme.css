@@ -1,0 +1,231 @@
+/* ============================================================
+   共通デザイントークン & 共有コンポーネント
+   3ページ（軌道ビュー / 変換ステップ / 天球と春分点）で共用する。
+   トーン：計器パネル風ではなく「観測所の教科書」。
+   ニュートラルな炭色 + アンバー1色のアクセント。
+   ============================================================ */
+
+:root {
+  /* --- 面 --- */
+  --bg:            #15171c;   /* アプリ背景 */
+  --bg-deep:       #0d0f13;   /* 3Dビューポート・プロット背景 */
+  --panel:         #1a1d23;   /* サイドバー */
+  --card:          #1f232b;   /* カード */
+  --card-hover:    #252a34;
+  --inset:         #171a20;   /* 入力欄・数式ブロックの沈み込み面 */
+
+  /* --- 線 --- */
+  --border:        #2b303b;
+  --border-strong: #3c4351;
+
+  /* --- 文字 --- */
+  --text:          #dde1e8;
+  --text-2:        #98a1b0;
+  --text-3:        #6a7280;
+
+  /* --- アクセント（1色運用）--- */
+  --accent:        #d9a441;
+  --accent-bright: #e8bb60;
+  --accent-soft:   rgba(217, 164, 65, 0.12);
+  --accent-border: rgba(217, 164, 65, 0.42);
+
+  /* --- 意味色（軸・可視判定など）--- */
+  --ok:            #58b573;
+  --ng:            #dd6060;
+  --axis-x:        #d95f5f;
+  --axis-y:        #57b56d;
+  --axis-z:        #5f8fd6;
+
+  /* --- 字体 --- */
+  --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+               "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+/* ---- reset & base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.55;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.mono { font-family: var(--font-mono); }
+.dim  { color: var(--text-3); }
+.hidden { display: none !important; }
+
+/* ---- ページヘッダ（サイドバー上部）---- */
+.app-header {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.app-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 3px;
+}
+.app-header h1 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+.page-nav {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+}
+.page-nav a {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 4px 2px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.page-nav a:hover { border-color: var(--border-strong); color: var(--text); }
+.page-nav a.current {
+  color: var(--accent-bright);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+
+/* ---- セクション ---- */
+.section {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+  margin-bottom: 9px;
+}
+
+/* ---- タブ ---- */
+.tabs { display: flex; gap: 4px; margin-bottom: 9px; }
+.tab-btn {
+  flex: 1;
+  padding: 5px 4px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.tab-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.tab-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-bright);
+}
+
+/* ---- 入力 ---- */
+.input-field {
+  width: 100%;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  margin-bottom: 5px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input-field:focus { border-color: var(--accent-border); }
+.input-field.mono { font-family: var(--font-mono); font-size: 11px; }
+textarea.input-field { resize: vertical; min-height: 38px; }
+select.input-field { cursor: pointer; }
+
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.input-item label {
+  display: block;
+  font-size: 10px;
+  color: var(--text-3);
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+.input-item .input-field { margin-bottom: 0; }
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.input-row label { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+
+/* ---- ボタン ---- */
+.btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-family: inherit;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.btn:hover { border-color: var(--border-strong); color: var(--text); }
+.btn:disabled { opacity: 0.35; cursor: default; }
+.btn-primary {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-bright);
+  width: 100%;
+  margin-top: 4px;
+}
+.btn-primary:hover { background: rgba(217, 164, 65, 0.2); border-color: var(--accent); color: var(--accent-bright); }
+.btn-small { padding: 4px 10px; font-size: 11px; width: auto; margin-top: 0; }
+
+/* ---- スライダー ---- */
+.slider {
+  width: 100%;
+  margin-bottom: 8px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ---- 数式・注記（解説カード用の共通見た目）---- */
+.formula-block {
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-border);
+  border-radius: 4px;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #c3cede;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+}
+.note { font-size: 11px; color: var(--text-3); }
+
+/* ---- スクロールバー ---- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>座標変換ステップビジュアライザー</title>
+<link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/transform.css">
 </head>
 <body>
@@ -19,14 +20,19 @@
       <span id="hud-frame">—</span>
     </div>
 
-    <button id="btn-camera" class="btn btn-ghost" title="カメラを初期位置に戻す">⌖ 視点リセット</button>
+    <button id="btn-camera" class="btn" title="カメラを初期位置に戻す">視点リセット</button>
   </main>
 
   <!-- ===== サイドパネル ===== -->
   <aside id="panel">
-    <div id="panel-header">
-      <h1>🛰 座標変換<br>ステップビジュアライザー</h1>
-      <a href="./index.html" class="back-link">← 軌道ビューへ</a>
+    <div class="app-header">
+      <p class="app-eyebrow">Reference Frame Visualizer</p>
+      <h1>座標変換ステップ</h1>
+      <nav class="page-nav">
+        <a href="./index.html">軌道ビュー</a>
+        <a href="./transform.html" class="current">変換ステップ</a>
+        <a href="./celestial.html">天球と春分点</a>
+      </nav>
     </div>
 
     <!-- 軌道要素入力 -->

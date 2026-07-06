@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天球と春分点ビジュアライザー</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/celestial.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== 3D ビューポート ===== -->
+  <main id="main">
+    <div id="viewport"></div>
+
+    <!-- 左上 HUD：現在の章と要点 -->
+    <div id="hud">
+      <span id="hud-chapter">—</span>
+      <span id="hud-note">—</span>
+    </div>
+
+    <button id="btn-camera" class="btn" title="カメラを初期位置に戻す">視点リセット</button>
+  </main>
+
+  <!-- ===== サイドパネル ===== -->
+  <aside id="panel">
+    <div class="app-header">
+      <p class="app-eyebrow">Reference Frame Visualizer</p>
+      <h1>天球と春分点</h1>
+      <nav class="page-nav">
+        <a href="./index.html">軌道ビュー</a>
+        <a href="./transform.html">変換ステップ</a>
+        <a href="./celestial.html" class="current">天球と春分点</a>
+      </nav>
+    </div>
+
+    <!-- 章タブ -->
+    <div class="section">
+      <div class="chapter-tabs" id="chapter-tabs"></div>
+    </div>
+
+    <!-- 時間コントロール -->
+    <div class="section">
+      <div class="section-title">時間</div>
+      <div class="time-line">
+        <span id="time-main" class="big mono">—</span>
+        <span id="time-sub" class="mono dim"></span>
+      </div>
+      <input type="range" id="time-slider" class="slider" min="0" max="730" value="78" step="0.25">
+      <div class="time-controls">
+        <button id="btn-play" class="btn btn-primary btn-small">▶ 再生</button>
+        <select id="speed-select" class="input-field" style="width:auto;margin-bottom:0"></select>
+      </div>
+      <div class="extra-controls" id="extra-controls"></div>
+    </div>
+
+    <!-- 解説 -->
+    <div class="section">
+      <div class="section-title" id="chapter-title">—</div>
+      <div class="chapter-theory" id="chapter-theory"></div>
+    </div>
+
+    <!-- 数式 -->
+    <div class="section">
+      <div class="section-title">数式</div>
+      <div class="formula-block" id="chapter-formula"></div>
+    </div>
+
+    <!-- ライブ数値 -->
+    <div class="section">
+      <div class="section-title">いまの値</div>
+      <div id="chapter-live"></div>
+    </div>
+
+    <!-- 凡例 -->
+    <div class="section">
+      <div class="section-title">3D表示の凡例</div>
+      <div class="legend" id="chapter-legend"></div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- TypeScript エントリーポイント（Vite がバンドルする）-->
+<script type="module" src="/src/celestial/main.ts"></script>
+</body>
+</html>

@@ -16,8 +16,8 @@ import type { Satellite, Vec3, FrameType } from './types';
 
 /** 衛星ごとに割り当てるカラーパレット（最大8機分） */
 export const SAT_COLORS: readonly string[] = [
-  '#00d4ff', '#ff6b35', '#7bc67e', '#ffd700',
-  '#c77dff', '#ff85c8', '#4ecdc4', '#ff9f1c',
+  '#f0b429', '#64a8ff', '#57c785', '#ef6b6b',
+  '#b78ae8', '#f28cbb', '#4ecdc4', '#ffa94d',
 ];
 
 /** 座標系ごとの表示ラベル（パネルタイトルに使用） */
@@ -204,9 +204,9 @@ export function render3D(
   // ---- 座標系の X/Y/Z 三軸を原点から描画（赤＝X／緑＝Y／青＝Z）----
   const axisLen = maxR;
   const axes: ReadonlyArray<{ name: string; vec: [number, number, number]; color: string }> = [
-    { name: 'X', vec: [axisLen, 0, 0], color: '#ff4d4d' },
-    { name: 'Y', vec: [0, axisLen, 0], color: '#4dff7a' },
-    { name: 'Z', vec: [0, 0, axisLen], color: '#5aa8ff' },
+    { name: 'X', vec: [axisLen, 0, 0], color: '#d95f5f' },
+    { name: 'Y', vec: [0, axisLen, 0], color: '#57b56d' },
+    { name: 'Z', vec: [0, 0, axisLen], color: '#5f8fd6' },
   ];
   axes.forEach(({ name, vec, color }) => {
     traces.push({
@@ -238,20 +238,20 @@ export function render3D(
 
   // ---- レイアウト設定（ダークテーマ）----
   const axisOpts = {
-    color: '#aaa', gridcolor: '#333', zerolinecolor: '#666',
-    tickfont: { color: '#aaa', size: 10 },
+    color: '#98a1b0', gridcolor: '#2b303b', zerolinecolor: '#3c4351',
+    tickfont: { color: '#6a7280', size: 10 },
   };
   const layout = {
-    paper_bgcolor: '#0a0a14',
-    title: { text: FRAME_LABELS[frame], font: { color: '#e0e0e0', size: 12 } },
+    paper_bgcolor: '#0d0f13',
+    title: { text: FRAME_LABELS[frame], font: { color: '#dde1e8', size: 12 } },
     scene: {
-      xaxis: { ...axisOpts, title: { text: 'X (km)', font: { color: '#aaa', size: 10 } } },
-      yaxis: { ...axisOpts, title: { text: 'Y (km)', font: { color: '#aaa', size: 10 } } },
-      zaxis: { ...axisOpts, title: { text: 'Z (km)', font: { color: '#aaa', size: 10 } } },
-      bgcolor: '#0d0d1a',
+      xaxis: { ...axisOpts, title: { text: 'X (km)', font: { color: '#98a1b0', size: 10 } } },
+      yaxis: { ...axisOpts, title: { text: 'Y (km)', font: { color: '#98a1b0', size: 10 } } },
+      zaxis: { ...axisOpts, title: { text: 'Z (km)', font: { color: '#98a1b0', size: 10 } } },
+      bgcolor: '#0d0f13',
       aspectmode: 'cube',
     },
-    legend: { font: { color: '#ccc', size: 10 }, bgcolor: 'rgba(0,0,0,0.55)', x: 0, y: 1 },
+    legend: { font: { color: '#98a1b0', size: 10 }, bgcolor: 'rgba(13,15,19,0.6)', x: 0, y: 1 },
     margin: { l: 0, r: 0, t: 30, b: 0 },
   };
 

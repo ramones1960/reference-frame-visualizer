@@ -1,0 +1,164 @@
+/* ============================================================
+   天球と春分点ビジュアライザー（celestial.html）固有スタイル
+   共通トークン・コンポーネントは theme.css を参照
+   ============================================================ */
+
+/* ---- layout ---- */
+#app { display: flex; height: 100vh; }
+
+#main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+#viewport { width: 100%; height: 100%; }
+#viewport canvas { display: block; }
+
+#panel {
+  width: 420px;
+  min-width: 420px;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 16px;
+}
+
+/* ---- HUD ---- */
+#hud {
+  position: absolute;
+  top: 12px; left: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+#hud-chapter {
+  background: rgba(21, 23, 28, 0.85);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-bright);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+#hud-note {
+  background: rgba(21, 23, 28, 0.85);
+  border: 1px solid var(--border-strong);
+  color: var(--text-2);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+#btn-camera {
+  position: absolute;
+  bottom: 14px; left: 14px;
+  background: rgba(21, 23, 28, 0.85);
+}
+
+/* ---- 章タブ ---- */
+.chapter-tabs {
+  display: flex;
+  gap: 4px;
+}
+.chapter-tab {
+  flex: 1;
+  padding: 7px 4px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-family: inherit;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.chapter-tab:hover { border-color: var(--border-strong); color: var(--text); }
+.chapter-tab.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-bright);
+}
+.chapter-tab .num {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+}
+
+/* ---- 解説本文 ---- */
+.chapter-theory {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--text-2);
+}
+.chapter-theory p { margin-bottom: 9px; }
+.chapter-theory p:last-child { margin-bottom: 0; }
+.chapter-theory b { color: var(--text); }
+.chapter-theory .kw { color: var(--accent-bright); font-weight: 600; }
+
+/* 凡例（3D中の色との対応） */
+.legend { display: flex; flex-direction: column; gap: 4px; }
+.legend-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+.legend-swatch {
+  width: 14px; height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* ---- 時間コントロール ---- */
+.time-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+.time-line .big { font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
+.time-controls { display: flex; gap: 6px; align-items: center; }
+.time-controls .btn-primary { flex: 1; width: auto; margin-top: 0; }
+
+.extra-controls { margin-top: 9px; display: flex; flex-direction: column; gap: 7px; }
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.check-row input { accent-color: var(--accent); cursor: pointer; }
+.select-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+.select-row select { width: auto; flex: 1; margin-bottom: 0; }
+
+/* ---- ライブ数値 ---- */
+.live-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.live-row .lbl { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+.live-row .val { font-size: 11.5px; color: var(--text); text-align: right; font-family: var(--font-mono); }
+.live-row .val.accent { color: var(--accent-bright); }

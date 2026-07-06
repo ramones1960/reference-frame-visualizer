@@ -3,6 +3,10 @@ import { computePipeline } from '../src/transform/pipeline';
 import {
   gmstIAU1982, ecefToGeodetic, geodeticToECEF, enuMatrix, enuToAzEl, mulMV, subV,
 } from '../src/transform/math3';
+import {
+  era, gmst2006, gmstMinusEra, meanObliquity, sunEclipticLongitude,
+  precessionPsiA, daysFromJ2000,
+} from '../src/celestial/astro';
 
 const R2D = 180 / Math.PI;
 const D2R = Math.PI / 180;
@@ -105,6 +109,33 @@ function check(name: string, got: number, want: number, tol: number) {
   // ECI 速度の大きさは軌道速度 √(μ/a)
   const vEciMag = Math.hypot(...res.vECI);
   check('GEO |v_ECI| [m/s]', vEciMag, Math.sqrt(mu / aGeo), 1e-6);
+}
+
+// ---- 8. ERA / GMST (IAU 2006): 天球・春分点ページの回転角 ----
+{
+  // J2000.0 では ERA = 0.7790572732640 回転 = 280.460616...°
+  check('ERA(J2000) [deg]', era(0) * R2D, 0.7790572732640 * 360, 1e-9);
+  // GMST(J2000) = ERA + 0.014506″
+  check('GMST2006(J2000) [deg]', gmst2006(0) * R2D, 0.7790572732640 * 360 + 0.014506 / 3600, 1e-8);
+  // IAU 1982 式（既存実装）と IAU 2006 式が Vallado 例題の時刻で一致すること
+  const JD = 2448855.009722222; // 1992-08-20 12:14 UT1
+  const du = JD - 2451545.0;
+  check('GMST2006 vs IAU1982 (Vallado 3-5) [deg]', gmst2006(du) * R2D, 152.578787810, 1e-3);
+  // GMST − ERA は蓄積歳差の赤経成分：1世紀で約 4612″ ≈ 1.28°
+  check('GMST−ERA @T=1 [arcsec]', gmstMinusEra(1) * R2D * 3600, 4613.56, 0.1);
+}
+
+// ---- 9. 黄道傾斜角・太陽黄経・歳差（天球ページの幾何） ----
+{
+  // ε(J2000) = 84381.406″ = 23.4392794°
+  check('mean obliquity (J2000) [deg]', meanObliquity(0) * R2D, 23.4392794, 1e-6);
+  // 2026-03-20 14:46 UTC（春分）で太陽黄経 ≈ 0°（低精度式なので緩い許容）
+  const dEq = daysFromJ2000(Date.UTC(2026, 2, 20, 14, 46, 0));
+  const lam = sunEclipticLongitude(dEq) * R2D;
+  const lamWrapped = lam > 180 ? lam - 360 : lam;
+  check('sun longitude @2026 equinox [deg]', lamWrapped, 0, 0.05);
+  // 蓄積歳差：1世紀で ψ_A ≈ 5037.4″（≈ 50.3″/年 × 100年）
+  check('psi_A @T=1 [arcsec]', precessionPsiA(1) * R2D * 3600, 5037.40, 0.1);
 }
 
 console.log(fails === 0 ? '\nALL PASS' : `\n${fails} FAILURES`);

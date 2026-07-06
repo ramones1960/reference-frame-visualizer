@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>軌道座標系ビジュアライザー</title>
+<link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,9 +12,14 @@
 
   <!-- ===== Sidebar ===== -->
   <aside id="sidebar">
-    <div id="sidebar-header">
-      <h1>🛰 軌道座標系<br>ビジュアライザー</h1>
-      <a href="./transform.html" style="display:inline-block;margin-top:6px;color:#6080a0;font-size:11px;text-decoration:none;">座標変換ステップ解説モード →</a>
+    <div class="app-header">
+      <p class="app-eyebrow">Reference Frame Visualizer</p>
+      <h1>軌道座標系ビュー</h1>
+      <nav class="page-nav">
+        <a href="./index.html" class="current">軌道ビュー</a>
+        <a href="./transform.html">変換ステップ</a>
+        <a href="./celestial.html">天球と春分点</a>
+      </nav>
     </div>
 
     <!-- 衛星入力セクション -->
@@ -84,9 +90,9 @@
       <div id="time-display" class="time-display">—</div>
       <input type="range" id="time-slider" class="slider" min="0" max="1000" value="0" step="1">
       <div class="time-controls">
-        <button id="btn-reset" class="btn btn-small" style="background:#0e0e22;border:1px solid #2a2a44;color:#a0b0c0;">⏮ 最初</button>
-        <button id="btn-play"  class="btn btn-primary btn-small" style="flex:1;">▶ 再生</button>
-        <select id="speed-select" class="input-field" style="width:65px;margin:0">
+        <button id="btn-reset" class="btn btn-small">最初へ</button>
+        <button id="btn-play"  class="btn btn-primary btn-small">▶ 再生</button>
+        <select id="speed-select" class="input-field">
           <option value="100">100×</option>
           <option value="1000" selected>1000×</option>
           <option value="5000">5000×</option>
@@ -119,6 +125,7 @@
             <option value="lci">月慣性系 (LCI)</option>
             <option value="lcf">月固定系 (LCF)</option>
           </select>
+          <div class="frame-info" id="frame-info-0"></div>
         </div>
         <div class="plot-area" id="plot-area-0">
           <div class="plotly-div" id="plotly-0"></div>
@@ -137,6 +144,7 @@
             <option value="lci">月慣性系 (LCI)</option>
             <option value="lcf">月固定系 (LCF)</option>
           </select>
+          <div class="frame-info" id="frame-info-1"></div>
         </div>
         <div class="plot-area" id="plot-area-1">
           <div class="plotly-div" id="plotly-1"></div>
