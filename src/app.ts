@@ -4,7 +4,7 @@
 // ============================================================
 
 import { parseTLE, parseElements } from './tle';
-import { renderPanel, invalidateLeaflet, SAT_COLORS, setSyncEnabled, syncPanels } from './plot';
+import { renderPanel, invalidateLeaflet, resizePlotly, SAT_COLORS, setSyncEnabled, syncPanels } from './plot';
 import type { Satellite, FrameType } from './types';
 
 // ---- アプリケーション状態 ---------------------------------------
@@ -279,8 +279,11 @@ export function setViewMode(n: number): void {
   document.getElementById('panel-1')!.classList.toggle('hidden', n === 1);
   document.getElementById('panels-wrap')!.classList.toggle('two-up', n === 2);
 
-  // パネルサイズが変わるため Leaflet のサイズを再計算させる
-  setTimeout(() => { invalidateLeaflet(0); invalidateLeaflet(1); }, 100);
+  // パネルサイズが変わるため Leaflet / Plotly のサイズを再計算させる
+  setTimeout(() => {
+    invalidateLeaflet(0); invalidateLeaflet(1);
+    resizePlotly(0);      resizePlotly(1);
+  }, 100);
   // 2画面時のみパネル間の表示範囲・角度を連動させる
   setSyncEnabled(n === 2);
   _renderAll();
@@ -294,8 +297,8 @@ export function setViewMode(n: number): void {
  */
 export function onFrameChange(idx: number): void {
   _renderPanel(idx);
-  // 地上トラック表示時は Leaflet サイズを再計算させる
-  setTimeout(() => invalidateLeaflet(idx), 100);
+  // 地上トラック⇔3D の切り替えで非表示中にサイズが変わっている可能性があるため再計算させる
+  setTimeout(() => { invalidateLeaflet(idx); resizePlotly(idx); }, 100);
   // 2画面モードでは座標系変更時にも表示範囲・カメラを再同期
   if (viewMode === 2) setTimeout(syncPanels, 0);
 }

@@ -427,6 +427,19 @@ export function invalidateLeaflet(panelIdx: number): void {
 }
 
 /**
+ * Plotly プロットをコンテナサイズに合わせて再計算させる
+ * 1画面/2画面切り替えなどパネル幅が変わった後に呼び出す
+ * （Plotly の responsive はウィンドウリサイズにしか反応しない）
+ */
+export function resizePlotly(panelIdx: number): void {
+  const plotId = `plotly-${panelIdx}`;
+  const el = document.getElementById(plotId);
+  // 未初期化・非表示（display:none や隠しパネル内）の間はリサイズ不可
+  if (!el || !_plotInited[plotId] || el.offsetWidth === 0) return;
+  Plotly.Plots.resize(el as any);
+}
+
+/**
  * Leaflet マップの中心移動・ズーム変更を相手パネルに反映するイベントを仕込む
  */
 function _hookMapSync(panelIdx: number): void {
