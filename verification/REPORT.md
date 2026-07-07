@@ -17,7 +17,7 @@
 | transform.html: 軌道要素適用・時刻再生（GMST 更新） | ✅ 正常 |
 | コンソールエラー | favicon.ico の 404 のみ（軽微） |
 
-## 発見したバグ
+## 発見したバグ（→ 修正済み）
 
 ### バグ① 軌道要素タブで Ω・ω・M₀ を空欄のままにすると軌道が消える（NaN）
 
@@ -29,8 +29,10 @@
 - 証拠: `screenshots/09-lcf-nan-vs-zero.png`
   （空欄で追加した MoonSat-blank は凡例のみ、0 を明示入力した MoonSat-zero は正常に極軌道を描画）
 - Plotly トレース実測: 空欄追加時 `x = [null, null, null, ...]`、0 明示時 `x = [2850, 2848.9, ...]`
-- 修正案: `parseElements` で raan/argp/M0（および name 以外の数値項目）に
-  `Number.isNaN` チェックを入れてデフォルト 0 を適用するか、入力バリデーションで弾く
+- **修正**: `parseElements()`（`src/tle.ts`）で任意の角度要素（i, Ω, ω, M₀）は空欄・非数値なら
+  既定値 0 を適用し、必須の a・e は非数値なら明示的にエラーを投げるようにした
+- **修正後の確認**: 同じ空欄入力で `x = [2850, 2848.9, ...]` となり月周回軌道が正常描画
+  （`screenshots/14-fixed-lcf-blank-fields.png`）。a 空欄時は従来どおりダイアログで弾かれる
 
 ### バグ② 1画面→2画面切替時に Plotly プロットが再サイズされない
 
@@ -41,8 +43,10 @@
 
 - 実測: 切替直後 `container=658px, plotly layout width=1320px` → ウィンドウリサイズ後 `657.5px`
 - 証拠: `screenshots/07-index-2pane.png` / `10-2pane-fresh.png`（左ペインの地球が右にはみ出し、タイトル・Z軸が見切れ）
-- 修正案: `setViewMode()` / `_renderAll()` 後に `Plotly.Plots.resize()` を呼ぶか、
-  layout を `autosize` にして明示的に relayout する
+- **修正**: `plot.ts` に `resizePlotly()`（`Plotly.Plots.resize` のラッパー、未初期化・非表示時はスキップ）を追加し、
+  `setViewMode()` と `onFrameChange()` の Leaflet 再計算と同じタイミングで呼ぶようにした
+- **修正後の確認**: 2画面切替直後 `container=658 / layout width=658`、1画面復帰後 `1320 / 1320`、
+  地上トラック→3D 切替後のパネル1も `658 / 658` と追従（`screenshots/15-fixed-2pane.png`）
 
 ## 軽微な問題
 
@@ -65,6 +69,8 @@
 | `12-transform-step4.png` | STEP4（Rz(Ω)→ECI、回転行列表示） |
 | `12-transform-step7.png` | STEP7（ENU・方位仰角） |
 | `13-transform-play.png` | 軌道要素変更適用＋時刻再生後（GMST 283.957°、直下点表示） |
+| `14-fixed-lcf-blank-fields.png` | バグ①修正後: 空欄フィールドでも月周回軌道が描画 |
+| `15-fixed-2pane.png` | バグ②修正後: 2画面切替直後から両ペインが正しくフィット |
 
 ## 検証手順（再現方法）
 

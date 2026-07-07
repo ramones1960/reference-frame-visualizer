@@ -4,6 +4,9 @@ declare module 'plotly.js-dist-min' {
     newPlot(el: string | HTMLElement, data: object[], layout?: object, config?: object): Promise<HTMLElement>;
     react(el: string | HTMLElement, data: object[], layout?: object): Promise<HTMLElement>;
     relayout(el: string | HTMLElement, update: object): Promise<HTMLElement>;
+    Plots: {
+      resize(el: string | HTMLElement): Promise<HTMLElement>;
+    };
   };
   export default Plotly;
 }

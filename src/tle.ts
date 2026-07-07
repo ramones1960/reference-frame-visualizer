@@ -77,12 +77,21 @@ export function parseElements(params: ElementParams): Satellite {
   const mu = b === 'moon' ? C.MU_MOON : C.MU_EARTH;
 
   // 単位変換：km → m、度 → ラジアン
-  const aM = parseFloat(a)    * 1000;
+  // 空欄・非数値のフィールドを NaN のまま通すと軌道全体が NaN になり
+  // エラーも出ずに描画されなくなるため、必須項目は検証し任意の角度要素は 0 を既定値とする
+  const num = (v: string, fallback: number): number => {
+    const f = parseFloat(v);
+    return Number.isFinite(f) ? f : fallback;
+  };
+  const aM = parseFloat(a) * 1000;
   const eV = parseFloat(e);
-  const iV = parseFloat(i)    * C.DEG2RAD;
-  const rV = parseFloat(raan) * C.DEG2RAD;
-  const wV = parseFloat(argp) * C.DEG2RAD;
-  const mV = parseFloat(M0)   * C.DEG2RAD;
+  if (!Number.isFinite(aM) || !Number.isFinite(eV)) {
+    throw new Error('a (半長径) と e (離心率) には数値を入力してください。');
+  }
+  const iV = num(i,    0) * C.DEG2RAD;
+  const rV = num(raan, 0) * C.DEG2RAD;
+  const wV = num(argp, 0) * C.DEG2RAD;
+  const mV = num(M0,   0) * C.DEG2RAD;
 
   // ケプラーの第3法則から平均運動を計算
   const n  = Math.sqrt(mu / (aM * aM * aM));
